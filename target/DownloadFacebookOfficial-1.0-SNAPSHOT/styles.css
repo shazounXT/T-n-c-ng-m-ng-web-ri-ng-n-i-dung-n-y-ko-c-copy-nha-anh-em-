@@ -1,0 +1,87 @@
+:root { 
+  --bg:#0b0f17; 
+  --fg:#e7edf3; 
+  --muted:#9fb3c8; 
+}
+
+body { 
+  margin:0; 
+  background:var(--bg); 
+  color:var(--fg); 
+  font-family:Segoe UI, Roboto, sans-serif; 
+}
+
+.container { 
+  min-height:100vh; 
+  display:grid; 
+  place-items:center; 
+  padding:24px; 
+  text-align:center; 
+}
+
+.title { 
+  font-size: clamp(64px, 14vw, 180px); /* chữ siêu bự */ 
+  margin:0; 
+  text-transform: none; 
+  font-weight:900; 
+}
+
+.subtitle { 
+  margin:16px 0 32px; 
+  font-size: clamp(18px, 3vw, 28px); 
+  color:var(--muted); 
+}
+
+.download-btn { 
+  display:inline-block; 
+  padding:16px 28px; 
+  font-size:22px; 
+  color:var(--bg); 
+  background:var(--fg); 
+  border-radius:18px; 
+  text-decoration:none; 
+  font-weight:700; 
+  transition: all 0.2s ease; 
+}
+
+.download-btn:hover { 
+  filter:brightness(0.9); 
+  transform: scale(1.05); 
+}
+
+.help { 
+  margin-top:28px; 
+  font-size:14px; 
+  color:var(--muted); 
+}
+
+code { 
+  background:#111827; 
+  color:#e5e7eb; 
+  padding:2px 6px; 
+  border-radius:6px; 
+}
+
+/* ===== ẢNH TRANG TRÍ BÊN TRÁI / PHẢI ===== */
+.decor {
+  position:fixed;
+  top:50%;
+  width:min(34vw,520px);   /* co giãn theo màn hình */
+  transform:translateY(-50%);
+  opacity:.18;             /* làm mờ cho nhẹ nhàng */
+  filter:drop-shadow(0 18px 42px rgba(0,0,0,.35)); /* đổ bóng mờ */
+  z-index:1;
+  pointer-events:none;
+  user-select:none;
+}
+
+.decor-left  { left:-6vw; }
+.decor-right { right:-6vw; transform:translateY(-50%) scaleX(-1); }
+
+/* Ẩn/giảm hiệu ứng trên màn nhỏ */
+@media (max-width: 960px){
+  .decor { opacity:.1; width:min(42vw,420px); }
+}
+@media (max-width: 720px){
+  .decor { display:none; }
+}
